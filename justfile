@@ -14,5 +14,12 @@ build: configure
 run input: build
   ./{{build_dir}}/src/ini2json {{input}}
 
+test: build
+  ./scripts/generate_test_files.sh
+  ./scripts/test_tool.sh
+
 clean:
   rm -rf {{build_dir}}
+
+fclean: clean
+  rm -rf test_files
